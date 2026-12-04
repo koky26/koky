@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#160d1b">
+  <meta name="description" content="رسالة حب صغيرة إلى كوكي ❤️">
+  <title>إلى كوكي ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap');
+    :root{--pink:#ff6f9f;--rose:#ffb1c8;--cream:#fff4f7;--dark:#160d1b}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 50% 0%,#45203d 0%,#211326 42%,#100b16 100%);color:var(--cream);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden}
+    button{font:inherit}
+    .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .heart{position:absolute;bottom:-50px;color:#ff7da8;opacity:0;animation:floatUp linear infinite;text-shadow:0 0 16px #ff4d8d66}
+    @keyframes floatUp{0%{transform:translateY(0) rotate(0) scale(.7);opacity:0}12%{opacity:.65}85%{opacity:.45}100%{transform:translateY(-115vh) rotate(35deg) scale(1.25);opacity:0}}
+    .screen{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:24px 16px}
+    .login-card{width:min(100%,430px);text-align:center;padding:34px 24px 30px;border:1px solid #ffffff22;border-radius:30px;background:#ffffff0d;backdrop-filter:blur(15px);box-shadow:0 24px 80px #0006}
+    .big-heart{font-size:56px;filter:drop-shadow(0 0 18px #ff669b88);animation:pulse 1.7s infinite}
+    @keyframes pulse{50%{transform:scale(1.12)}}
+    h1,h2,p{margin-top:0}
+    .login-card h1{font-size:clamp(28px,8vw,38px);margin:12px 0 8px}
+    .sub{color:#f6cbd8;font-size:15px;line-height:1.9}
+    .pass{width:100%;height:56px;border:1px solid #ffffff38;border-radius:16px;background:#ffffff12;color:white;text-align:center;font-size:24px;letter-spacing:10px;outline:none;margin:18px 0 12px}
+    .pass:focus{border-color:var(--rose);box-shadow:0 0 0 3px #ff9fbd22}
+    .primary{border:0;border-radius:999px;padding:13px 28px;background:linear-gradient(135deg,#ff8caf,#f0447b);color:#fff;font-weight:800;box-shadow:0 9px 25px #f0447b44;cursor:pointer;transition:.2s}
+    .primary:active{transform:scale(.97)}
+    .error{min-height:24px;color:#ffb2c8;font-size:13px;margin:8px 0 0}
+    #site{display:none;position:relative;z-index:1}
+    header{text-align:center;padding:58px 18px 28px}
+    .eyebrow{color:#ffb5cc;letter-spacing:3px;font-size:12px}
+    header h1{font-family:'Amiri',serif;font-size:clamp(48px,12vw,76px);line-height:1.2;margin:10px 0;color:#fff0f5;text-shadow:0 4px 30px #ff6f9f55}
+    header p{color:#f5cbd8;font-size:15px}
+    .music{position:fixed;z-index:5;left:14px;top:14px;border:1px solid #ffffff30;background:#2a1728dd;color:white;border-radius:999px;padding:10px 15px;backdrop-filter:blur(10px);font-size:13px;cursor:pointer}
+    .music.playing{color:#ffc0d2;border-color:#ff8caf}
+    main{width:min(100% - 28px,850px);margin:auto}
+    section{margin:24px 0 38px}
+    .section-title{text-align:center;font-family:'Amiri',serif;font-size:34px;color:#ffd7e2;margin-bottom:16px}
+    .intro{background:linear-gradient(145deg,#ffffff16,#ffffff08);border:1px solid #ffffff20;border-radius:26px;padding:22px;text-align:center;line-height:2;font-size:17px;color:#ffeaf0}
+    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .photo{border-radius:22px;overflow:hidden;border:1px solid #ffffff35;box-shadow:0 12px 30px #0005;aspect-ratio:3/4;background:#2b1b2c}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s;animation:photoFloat 5s ease-in-out infinite alternate;will-change:transform}
+    .photo:nth-child(2) img{animation-delay:-1.7s}.photo:nth-child(3) img{animation-delay:-3.2s}@keyframes photoFloat{0%{transform:scale(1.02) translateY(0)}100%{transform:scale(1.08) translateY(-5px)}}.photo:active img{transform:scale(1.1)}
+    .timer-card{border:1px solid #ffb1c833;border-radius:26px;padding:22px 14px;background:linear-gradient(135deg,#ff78a51c,#ffffff0b);text-align:center}
+    .timer-card .hint{color:#f4c9d7;font-size:13px;margin-bottom:18px}
+    .timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+    .unit{background:#ffffff12;border:1px solid #ffffff1b;border-radius:16px;padding:12px 4px}
+    .num{font-size:clamp(22px,6vw,34px);font-weight:900;color:#fff;display:block;font-variant-numeric:tabular-nums}
+    .unit small{color:#ffc4d5;font-size:11px}
+    .letters{display:grid;gap:13px}
+    .letter{border:1px solid #ffffff20;border-radius:20px;background:#ffffff0d;padding:19px 20px;line-height:2;color:#ffeaf0;position:relative;overflow:hidden}
+    .letter:before{content:'♥';position:absolute;left:15px;top:5px;color:#ff8caf33;font-size:45px}
+    .letter strong{display:block;color:#ffb7cd;margin-bottom:4px;font-size:17px}
+    .closing{text-align:center;padding:22px 12px 55px;color:#ffc5d7;line-height:2}
+    .closing .signature{font-family:'Amiri',serif;font-size:36px;color:#fff}
+    .toast{position:fixed;z-index:10;inset:auto 16px 18px;text-align:center;color:white;font-size:13px;pointer-events:none}
+    @media(max-width:520px){header{padding-top:75px}.gallery{gap:7px}.photo{border-radius:15px}.intro{font-size:15px;padding:18px}.timer-card{padding:18px 9px}.unit{padding:10px 2px}.unit small{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <div class="screen" id="lock">
+    <div class="login-card">
+      <div class="big-heart">💗</div>
+      <h1>المكان ده ليكي يا كوكي</h1>
+      <p class="sub">فيه كلام كتير نفسي أقولهولك…<br>بس الأول، دخّلي كلمة السر ❤️</p>
+      <form id="loginForm">
+        <input class="pass" id="password" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••" aria-label="كلمة السر" autocomplete="off">
+        <button class="primary" type="submit">افتحي رسالتك 💌</button>
+        <div class="error" id="error" aria-live="polite"></div>
+      </form>
+      <p class="sub" style="font-size:12px;margin:10px 0 0">تلميح صغير: رقم مميز بينا 😉</p>
+    </div>
+  </div>
+
+  <div id="site">
+    <button class="music" id="musicBtn" type="button">♫ شغّلي الموسيقى</button>
+    <header>
+      <div class="eyebrow">A LITTLE WEBSITE, A LOT OF LOVE</div>
+      <h1>كوكي ❤️</h1>
+      <p>كل حاجة حلوة في الدنيا بتفكرني بيكي</p>
+    </header>
+    <main>
+      <section>
+        <div class="intro">يا كوكي،<br>عملتلك المكان الصغير ده عشان أقولك إن وجودك في حياتي حاجة جميلة أوي. يمكن الكلام ساعات ميكفيش، بس كل تفصيلة هنا معمولة بحب… عشانك إنتِ وبس. 💗</div>
+      </section>
+      <section>
+        <h2 class="section-title">أحلى صور لأحلى واحدة</h2>
+        <div class="gallery">
+          <div class="photo"><img src="assets/koki-1.webp" alt="صورة كوكي الأولى" loading="lazy"></div>
+          <div class="photo"><img src="assets/koki-2.webp" alt="صورة كوكي الثانية" loading="lazy"></div>
+          <div class="photo"><img src="assets/koki-3.webp" alt="صورة كوكي الثالثة" loading="lazy"></div>
+        </div>
+      </section>
+      <section>
+        <h2 class="section-title">من يوم ما بدأنا الحكاية ⏳</h2>
+        <div class="timer-card">
+          <div class="hint">من يوم 20 نوفمبر 2026 ❤️</div>
+          <div class="timer" aria-live="off">
+            <div class="unit"><span class="num" id="days">0</span><small>يوم</small></div>
+            <div class="unit"><span class="num" id="hours">00</span><small>ساعة</small></div>
+            <div class="unit"><span class="num" id="minutes">00</span><small>دقيقة</small></div>
+            <div class="unit"><span class="num" id="seconds">00</span><small>ثانية</small></div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2 class="section-title">كام كلمة من قلبي 💌</h2>
+        <div class="letters">
+          <article class="letter">يا كوكي، ضحكتك لوحدها كفاية تغيّر يوم كامل. أتمنى دايمًا أكون سبب في ابتسامتك، وأفضل أشوف عيونك مبسوطة.</article>
+          <article class="letter">مش لازم يكون كل يوم مثالي… المهم إننا نفضل نختار بعض، ونعدّي أي حاجة وإيدينا في إيد بعض. إنتِ غالية عندي أوي.</article>
+          <article class="letter">لو هختار هدية كل يوم، هختار إني أديكي يوم مليان راحة وضحك واهتمام. تستاهلي كل الحب الحلو يا أجمل كوكي.</article>
+          <article class="letter">الموقع ده صغير، بس مكانك في قلبي أكبر من أي كلام. بحبك ❤️</article>
+        </div>
+      </section>
+      <div class="closing">
+        <div style="font-size:28px">♡ ♡ ♡</div>
+        <div class="signature">من قلبي ليكي يا كوكي</div>
+        <div>دايمًا وأبدًا… ❤️</div>
+      </div>
+    </main>
+  </div>
+  <script>
+    // كلمة السر: 2011
+    const lock = document.getElementById('lock');
+    const site = document.getElementById('site');
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (document.getElementById('password').value === '2011') {
+        lock.style.display = 'none';
+        site.style.display = 'block';
+        window.scrollTo(0, 0);
+        startMusic();
+      } else {
+        document.getElementById('error').textContent = 'مش هي دي يا كوكي… جرّبي تاني 💗';
+        document.getElementById('password').value = '';
+        document.getElementById('password').focus();
+      }
+    });
+
+    // عدّاد تصاعدي يبدأ من 20-11-2026 الساعة 00:00 بالتوقيت المحلي للجهاز.
+    const startDate = new Date(2026, 10, 20, 0, 0, 0);
+    const pad = n => String(n).padStart(2, '0');
+    function updateTimer() {
+      let diff = Math.max(0, Date.now() - startDate.getTime());
+      const days = Math.floor(diff / 86400000); diff %= 86400000;
+      const hours = Math.floor(diff / 3600000); diff %= 3600000;
+      const minutes = Math.floor(diff / 60000); diff %= 60000;
+      const seconds = Math.floor(diff / 1000);
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = pad(hours);
+      document.getElementById('minutes').textContent = pad(minutes);
+      document.getElementById('seconds').textContent = pad(seconds);
+    }
+    updateTimer(); setInterval(updateTimer, 1000);
+
+    // قلوب عائمة في الخلفية.
+    const heartLayer = document.getElementById('hearts');
+    for (let i = 0; i < 24; i++) {
+      const h = document.createElement('span');
+      h.className = 'heart'; h.textContent = Math.random() > .5 ? '♥' : '♡';
+      h.style.left = Math.random() * 100 + '%';
+      h.style.fontSize = (12 + Math.random() * 22) + 'px';
+      h.style.animationDuration = (9 + Math.random() * 13) + 's';
+      h.style.animationDelay = (-Math.random() * 20) + 's';
+      heartLayer.appendChild(h);
+    }
+
+    // ضع ملف الأغنية باسم song.mp3 داخل مجلد assets.
+    // يبدأ التشغيل من الثانية 45 بعد إدخال كلمة السر.
+    const loveSong = new Audio('assets/song.mp3');
+    loveSong.preload = 'auto';
+    loveSong.addEventListener('ended', () => {
+      const btn = document.getElementById('musicBtn');
+      btn.textContent = '♫ شغّلي الأغنية'; btn.classList.remove('playing');
+    });
+    async function startMusic() {
+      const btn = document.getElementById('musicBtn');
+      try {
+        if (loveSong.paused) {
+          if (loveSong.currentTime < 45) loveSong.currentTime = 45;
+          await loveSong.play();
+          btn.textContent = '♫ إيقاف الأغنية'; btn.classList.add('playing');
+        } else {
+          loveSong.pause();
+          btn.textContent = '♫ شغّلي الأغنية'; btn.classList.remove('playing');
+        }
+      } catch (err) {
+        btn.textContent = '♫ شغّلي الأغنية';
+        btn.classList.remove('playing');
+        alert('ضيف ملف الأغنية MP3 باسم song.mp3 داخل مجلد assets عشان تشتغل ❤️');
+      }
+    }
+    document.getElementById('musicBtn').addEventListener('click', startMusic);
+  </script>
+</body>
+</html>
